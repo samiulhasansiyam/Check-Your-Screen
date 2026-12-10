@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Display Color Checker</title>
+    <style>
+        /* Basic reset to ensure the background covers the whole screen */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body, html {
+            height: 100%;
+            width: 100%;
+            overflow: hidden; /* Prevents scrolling */
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            /* Smooth transition when color changes */
+            transition: background-color 0.3s ease;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            user-select: none; /* Prevents selecting text on mobile */
+        }
+
+        .instruction {
+            padding: 20px;
+            border: 2px solid rgba(128, 128, 128, 0.5);
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(5px);
+            text-align: center;
+        }
+
+        /* Make text readable on dark backgrounds */
+        h1 {
+            font-size: 1.5rem;
+            color: #333;
+            text-shadow: 1px 1px 2px white;
+        }
+    </style>
+</head>
+<body id="mainBody">
+
+    <div class="instruction">
+        <h1>Tap anywhere to change color</h1>
+        <p>Current Color: <span id="colorName">White</span></p>
+    </div>
+
+    <script>
+        const body = document.getElementById('mainBody');
+        const colorNameDisplay = document.getElementById('colorName');
+        
+        // The list of colors
+        const colors = ['red', 'green', 'white', 'black'];
+        let currentIndex = 0;
+
+        // Function to handle the click/tap
+        body.addEventListener('click', () => {
+            // Move to the next color in the array
+            currentIndex = (currentIndex + 1) % colors.length;
+            
+            // Apply the color to the background
+            const newColor = colors[currentIndex];
+            body.style.backgroundColor = newColor;
+            
+            // Update the text label
+            colorNameDisplay.innerText = newColor.charAt(0).toUpperCase() + newColor.slice(1);
+            
+            // Logic to change text color if background is black (so we can see it)
+            if (newColor === 'black') {
+                document.querySelector('h1').style.color = 'white';
+            } else {
+                document.querySelector('h1').style.color = '#333';
+            }
+        });
+    </script>
+</body>
+</html>
